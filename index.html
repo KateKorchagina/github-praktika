@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git для дизайнера — шпаргалка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Шпаргалка</p>
+    <h1>Git для дизайнера</h1>
+    <p class="lead">Минимум, которого хватает, чтобы отдавать вёрстку макетов в проект и не бояться что-нибудь сломать.</p>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>Четыре слова, которые всё объясняют</h2>
+      <dl class="glossary">
+        <div class="term">
+          <dt>Репозиторий</dt>
+          <dd>Папка проекта с историей всех изменений. Живёт на GitHub и копией — у тебя на Mac.</dd>
+        </div>
+        <div class="term">
+          <dt>Ветка</dt>
+          <dd>Черновик проекта. Внутри неё можно ломать что угодно — на рабочую версию это не влияет.</dd>
+        </div>
+        <div class="term">
+          <dt>Коммит</dt>
+          <dd>Сохранённая точка: «вот здесь всё было хорошо». К ней всегда можно вернуться.</dd>
+        </div>
+        <div class="term">
+          <dt>Pull&nbsp;Request</dt>
+          <dd>Заявка «посмотрите мою работу и примите её в проект». Здесь команда оставляет замечания.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <h2>Цикл одного макета</h2>
+      <ol class="steps">
+        <li>
+          <h3>Взять свежую версию проекта</h3>
+          <pre><code>git checkout main
+git pull</code></pre>
+          <p>Всегда начинай с этого. Иначе будешь верстать поверх устаревшего кода.</p>
+        </li>
+        <li>
+          <h3>Завести ветку под задачу</h3>
+          <pre><code>git checkout -b profile-screen</code></pre>
+          <p>Имя — латиницей, по сути задачи. Одна задача — одна ветка.</p>
+        </li>
+        <li>
+          <h3>Сверстать и посмотреть глазами</h3>
+          <p>Правки в файлах + локальный запуск проекта в браузере.</p>
+        </li>
+        <li>
+          <h3>Сохранить точку</h3>
+          <pre><code>git add .
+git commit -m "Экран профиля: вёрстка по макету"</code></pre>
+        </li>
+        <li>
+          <h3>Отправить на GitHub</h3>
+          <pre><code>git push -u origin profile-screen</code></pre>
+        </li>
+        <li>
+          <h3>Открыть Pull Request</h3>
+          <pre><code>gh pr create --fill</code></pre>
+          <p>Команда получит ссылку на живое превью и оставит замечания прямо в коде.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>Если что-то пошло не так</h2>
+      <table class="rescue">
+        <thead>
+          <tr><th>Ситуация</th><th>Команда</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Не помню, где я и что наменяла</td><td><code>git status</code></td></tr>
+          <tr><td>Хочу отменить правки в одном файле</td><td><code>git restore имя-файла</code></td></tr>
+          <tr><td>Хочу отменить всё несохранённое</td><td><code>git restore .</code></td></tr>
+          <tr><td>Ошиблась в тексте последнего коммита</td><td><code>git commit --amend -m "новый текст"</code></td></tr>
+          <tr><td>Надо посмотреть историю</td><td><code>git log --oneline</code></td></tr>
+          <tr><td>Вернуться на главную ветку</td><td><code>git checkout main</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Золотое правило: пока изменения не запушены, испортить чужую работу невозможно. Экспериментируй смело.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Учебный репозиторий · <a href="https://github.com/KateKorchagina">KateKorchagina</a></p>
+  </footer>
+</body>
+</html>
